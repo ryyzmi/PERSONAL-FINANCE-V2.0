@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f7faf8">
+  <meta name="description" content="Aplikasi pengelolaan keuangan pribadi.">
+  <title>PERSONAL FINANCE</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="assets/icon-192.png">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+<div class="app-shell">
+  <aside class="sidebar">
+    <a class="brand" href="#" aria-label="Personal Finance"><span class="brand-mark">₨</span><span>PERSONAL<br><b>FINANCE</b></span></a>
+    <div class="profile-mini"><div class="avatar">P</div><div><small>Selamat datang,</small><strong id="sideNickname">Pengguna</strong></div></div>
+    <nav class="nav-list">
+      <button class="nav-item active" data-page="dashboard"><span>⌂</span>Dashboard</button>
+      <button class="nav-item" data-page="transactions"><span>⇄</span>Transaksi</button>
+      <button class="nav-item" data-page="wallets"><span>▣</span>Dompet</button>
+      <button class="nav-item" data-page="budgets"><span>◷</span>Anggaran</button>
+      <button class="nav-item" data-page="goals"><span>◎</span>Target Keuangan</button>
+      <button class="nav-item" data-page="analytics"><span>▥</span>Analitik</button>
+      <button class="nav-item" data-page="settings"><span>⚙</span>Pengaturan</button>
+    </nav>
+    <div class="sidebar-foot"><span class="status-dot"></span> Data tersimpan di perangkat</div>
+  </aside>
+
+  <main class="main-content">
+    <header class="topbar">
+      <div><p class="eyebrow" id="todayLabel">RINGKASAN KEUANGAN</p><h1 id="pageTitle">Dashboard</h1></div>
+      <div class="top-actions"><button class="icon-btn" id="quickAdd" title="Tambah transaksi">＋</button><div class="top-avatar" id="topAvatar">P</div></div>
+    </header>
+
+    <section class="page active" id="page-dashboard">
+      <div class="welcome-row"><div><h2>Keuangan lebih terarah.</h2><p>Pantau kondisi keuanganmu dalam satu tempat.</p></div><button class="btn btn-primary" data-open-transaction>＋ Tambah transaksi</button></div>
+      <div class="summary-grid">
+        <article class="summary-card balance-card"><div class="card-label">Total saldo</div><div class="big-number" id="totalBalance">Rp0</div><div class="card-note"><span class="tiny-pill">●</span> Total seluruh dompet</div><div class="balance-art">↗</div></article>
+        <article class="summary-card"><div class="card-label">Pemasukan bulan ini</div><div class="metric green" id="monthIncome">Rp0</div><div class="card-note">Uang yang diterima</div><span class="metric-icon">↙</span></article>
+        <article class="summary-card"><div class="card-label">Pengeluaran bulan ini</div><div class="metric red" id="monthExpense">Rp0</div><div class="card-note">Uang yang digunakan</div><span class="metric-icon">↗</span></article>
+        <article class="summary-card"><div class="card-label">Transaksi bulan ini</div><div class="metric" id="monthCount">0</div><div class="card-note">Aktivitas keuangan</div><span class="metric-icon">⇄</span></article>
+      </div>
+      <div class="content-grid">
+        <article class="panel"><div class="panel-head"><div><h3>Transaksi terbaru</h3><p>Aktivitas keuangan terakhir</p></div><button class="text-btn" data-goto="transactions">Lihat semua →</button></div><div id="recentTransactions" class="transaction-list"><div class="empty-state">Belum ada transaksi.</div></div></article>
+        <article class="panel"><div class="panel-head"><div><h3>Ringkasan pengeluaran</h3><p>Berdasarkan kategori bulan ini</p></div></div><div id="categorySummary" class="category-summary"><div class="empty-state">Belum ada data.</div></div></article>
+      </div>
+      <div class="content-grid lower-grid">
+        <article class="panel"><div class="panel-head"><div><h3>Target keuangan</h3><p>Perkembangan targetmu</p></div><button class="text-btn" data-goto="goals">Lihat semua →</button></div><div id="dashboardGoals" class="goal-list"><div class="empty-state">Belum ada target.</div></div></article>
+        <article class="panel"><div class="panel-head"><div><h3>Anggaran bulan ini</h3><p>Pemakaian anggaran</p></div><button class="text-btn" data-goto="budgets">Kelola →</button></div><div id="dashboardBudgets"><div class="empty-state">Belum ada anggaran.</div></div></article>
+      </div>
+    </section>
+
+    <section class="page" id="page-transactions">
+      <div class="page-toolbar"><div><h2>Semua transaksi</h2><p>Catat dan kelola pemasukan maupun pengeluaran.</p></div><button class="btn btn-primary" data-open-transaction>＋ Tambah transaksi</button></div>
+      <div class="panel"><div class="filters"><input id="transactionSearch" type="search" placeholder="Cari transaksi atau kategori..."><select id="transactionFilter"><option value="all">Semua transaksi</option><option value="income">Pemasukan</option><option value="expense">Pengeluaran</option></select></div><div id="allTransactions" class="transaction-list"><div class="empty-state">Belum ada transaksi.</div></div></div>
+    </section>
+
+    <section class="page" id="page-wallets">
+      <div class="page-toolbar"><div><h2>Dompet saya</h2><p>Pisahkan saldo berdasarkan tempat penyimpanan uang.</p></div><button class="btn btn-primary" id="addWallet">＋ Tambah dompet</button></div>
+      <div id="walletList" class="wallet-grid"></div>
+    </section>
+
+    <section class="page" id="page-budgets">
+      <div class="page-toolbar"><div><h2>Anggaran bulanan</h2><p>Atur batas pengeluaran agar tetap terkendali.</p></div><button class="btn btn-primary" id="addBudget">＋ Buat anggaran</button></div>
+      <div id="budgetList" class="budget-grid"></div>
+    </section>
+
+    <section class="page" id="page-goals">
+      <div class="page-toolbar"><div><h2>Target keuangan</h2><p>Simpan tujuan dan pantau progres tabunganmu.</p></div><button class="btn btn-primary" id="addGoal">＋ Buat target</button></div>
+      <div id="goalList" class="goal-grid"></div>
+    </section>
+
+    <section class="page" id="page-analytics">
+      <div class="page-toolbar"><div><h2>Analitik keuangan</h2><p>Kenali pola pemasukan dan pengeluaranmu.</p></div></div>
+      <div class="summary-grid analytics-summary"><article class="summary-card"><div class="card-label">Total pemasukan</div><div class="metric green" id="analyticsIncome">Rp0</div></article><article class="summary-card"><div class="card-label">Total pengeluaran</div><div class="metric red" id="analyticsExpense">Rp0</div></article><article class="summary-card"><div class="card-label">Selisih</div><div class="metric" id="analyticsNet">Rp0</div></article></div>
+      <div class="content-grid"><article class="panel"><div class="panel-head"><div><h3>Pengeluaran per kategori</h3><p>Akumulasi seluruh data</p></div></div><div id="analyticsCategories"></div></article><article class="panel"><div class="panel-head"><div><h3>Arus kas bulanan</h3><p>6 bulan terakhir</p></div></div><div id="monthlyChart" class="bar-chart"></div></article></div>
+    </section>
+
+    <section class="page" id="page-settings">
+      <div class="page-toolbar"><div><h2>Pengaturan</h2><p>Atur preferensi dan keamanan data lokalmu.</p></div></div>
+      <div class="settings-layout">
+        <article class="panel settings-panel"><h3>Profil pengguna</h3><p>Nama ini digunakan untuk menyapa di dashboard.</p><label>Nama panggilan</label><div class="inline-form"><input id="nicknameInput" maxlength="24" placeholder="Masukkan nama panggilan"><button class="btn btn-primary" id="saveNickname">Simpan</button></div></article>
+        <article class="panel settings-panel"><h3>Kategori transaksi</h3><p>Tambahkan kategori khusus sesuai kebutuhan.</p><div class="inline-form"><input id="newCategory" maxlength="24" placeholder="Nama kategori"><input id="newEmoji" class="emoji-input" maxlength="4" value="✨" aria-label="Emoji kategori"><button class="btn btn-primary" id="addCategory">Tambah</button></div><div id="customCategoryList" class="chips"></div></article>
+        <article class="panel settings-panel"><h3>Data & pencadangan</h3><p>Ekspor data untuk menyimpan salinan atau impor kembali di perangkat ini.</p><div class="settings-actions"><button class="btn btn-secondary" id="exportData">↓ Ekspor data JSON</button><label class="btn btn-secondary file-label">↑ Impor data JSON<input id="importData" type="file" accept="application/json"></label><button class="btn btn-danger" id="clearData">Hapus semua data</button></div></article>
+        <article class="panel settings-panel"><h3>Aplikasi</h3><p>PERSONAL FINANCE · Penyimpanan lokal · PWA</p><button class="btn btn-secondary" id="installApp" hidden>Pasang aplikasi</button><small class="muted">Data disimpan pada browser/perangkat ini. Menghapus data browser dapat menghapus catatan yang belum dicadangkan.</small></article>
+      </div>
+    </section>
+  </main>
+</div>
+
+<nav class="mobile-nav">
+  <button class="nav-item active" data-page="dashboard"><span>⌂</span><small>Home</small></button><button class="nav-item" data-page="transactions"><span>⇄</span><small>Transaksi</small></button><button class="nav-item" data-page="budgets"><span>◷</span><small>Anggaran</small></button><button class="nav-item" data-page="goals"><span>◎</span><small>Target</small></button><button class="nav-item" data-page="settings"><span>⚙</span><small>Pengaturan</small></button>
+</nav>
+
+<div class="modal-backdrop" id="modalBackdrop">
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle"><div class="modal-head"><div><h3 id="modalTitle">Tambah transaksi</h3><p id="modalSubtitle">Catat aktivitas keuanganmu.</p></div><button class="icon-btn close-modal" aria-label="Tutup">×</button></div><form id="transactionForm">
+    <div class="type-switch"><button type="button" class="type-btn active" data-type="expense">Pengeluaran</button><button type="button" class="type-btn" data-type="income">Pemasukan</button></div>
+    <input type="hidden" id="transactionType" value="expense">
+    <label>Nominal</label><input id="transactionAmount" type="number" min="1" step="1" required placeholder="Contoh: 50000">
+    <div class="form-grid"><div><label>Kategori</label><select id="transactionCategory"></select></div><div><label>Dompet</label><select id="transactionWallet"></select></div></div>
+    <label>Deskripsi</label><input id="transactionNote" maxlength="60" placeholder="Contoh: Makan siang">
+    <label>Tanggal</label><input id="transactionDate" type="date" required>
+    <div class="modal-actions"><button type="button" class="btn btn-secondary close-modal">Batal</button><button type="submit" class="btn btn-primary">Simpan transaksi</button></div>
+  </form></div>
+</div>
+<div class="toast" id="toast" role="status"></div>
+<script src="js/storage.js"></script><script src="js/transactions.js"></script><script src="js/goals.js"></script><script src="js/budgets.js"></script><script src="js/analytics.js"></script><script src="js/dashboard.js"></script><script src="js/app.js"></script>
+</body></html>
